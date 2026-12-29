@@ -8,7 +8,7 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) menu.classList.
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mot = $('#mot');
 if (mot && !calme) {
-  const mots = ['vidéos', 'photos', 'logos', 'affiches', 't-shirts']; let i = 0;
+  const mots = ['événements', 'vidéos', 'photos', 'logos', 't-shirts']; let i = 0;
   setInterval(() => {
     mot.classList.add('sort');
     setTimeout(() => { mot.textContent = mots[++i % mots.length]; mot.classList.remove('sort'); }, 350);
