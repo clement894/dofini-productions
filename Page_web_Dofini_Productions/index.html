@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOFINI Productions | Audiovisuel, Design Graphique & Sérigraphie</title>
+  <meta name="description" content="DOFINI Productions : votre partenaire créatif à Ouagadougou et Ziniaré pour le reportage photo & vidéo, montage, design graphique, sérigraphie, post-production et formation.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand-black: #000000;
+      --brand-dark: #0f172a;
+      --brand-dark-soft: #1e293b;
+      --brand-accent: #f5b041;
+      --brand-accent-hover: #d68910;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --whatsapp-green: #25d366;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: #ffffff;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header & Navigation (noir pur pour fusionner avec le logo) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--brand-black);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-accent);
+    }
+
+    .nav-cta {
+      background-color: var(--brand-accent);
+      color: var(--brand-black) !important;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--brand-accent-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #000000 0%, #111827 100%);
+      color: #ffffff;
+      padding: 5.5rem 0 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 25%, rgba(245, 176, 65, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background-color: rgba(245, 176, 65, 0.14);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      color: var(--brand-accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      color: var(--brand-accent);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #d1d5db;
+      margin-bottom: 2.25rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-accent);
+      color: var(--brand-black);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-accent-hover);
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+
+    /* Sections */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-light {
+      background-color: var(--bg-light);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.25rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      color: var(--brand-black);
+      margin-bottom: 0.65rem;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      padding: 2rem 1.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+      border-color: var(--brand-accent);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background-color: #fef3c7;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      color: var(--brand-black);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    /* CTA Band */
+    .cta-section {
+      background-color: #111827;
+      color: #ffffff;
+      text-align: center;
+      padding: 4.5rem 0;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 0.85rem;
+      font-weight: 800;
+    }
+
+    .cta-section p {
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.02rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--brand-black);
+      color: #f1f5f9;
+      padding: 4rem 0 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .footer-logo {
+      height: 60px;
+      width: auto;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-col h3 {
+      color: var(--brand-accent);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .footer-col p {
+      color: #d1d5db;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .contact-list a {
+      color: #f1f5f9;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-list a:hover {
+      color: var(--brand-accent);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .social-btn.whatsapp-inline {
+      background-color: var(--whatsapp-green);
+      color: #0b141a;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.25rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: #9ca3af;
+    }
+
+    /* Bouton WhatsApp Flottant */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+      z-index: 999;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.55);
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .brand-logo {
+        height: 44px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--brand-black);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding: 4.25rem 0 3.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- En-tête & Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#accueil" class="brand" aria-label="Accueil DOFINI Productions">
+        <img src="logo.png" alt="Logo DOFINI Productions" class="brand-logo">
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="https://wa.me/22678600550?text=Bonjour%20DOFINI%20Productions%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener noreferrer" class="nav-cta">
+            Demander un devis
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Section Hero -->
+  <section id="accueil" class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">Ouagadougou & Ziniaré • Burkina Faso</div>
+      <h1>Bienvenue chez <span>DOFINI Productions</span></h1>
+      <p>
+        Votre partenaire créatif pour tous vos projets audiovisuels, de design graphique et de sérigraphie. Nous transformons vos idées en réalisations exceptionnelles.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">Découvrir nos services</a>
+        <a href="https://wa.me/22678600550?text=Bonjour%20DOFINI%20Productions%2C%20je%20souhaite%20discuter%20d'un%20projet." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          Discuter sur WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Services -->
+  <section id="services" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nos Services</h2>
+        <p>Des solutions créatives et techniques complètes pour les entreprises, institutions et particuliers.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">📷</div>
+          <h3>Reportage Photo & Vidéo</h3>
+          <p>Capturer vos événements, cérémonies et moments précieux avec un œil professionnel et artistique.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🎬</div>
+          <h3>Montage Vidéo</h3>
+          <p>Événements, films d'entreprise, spots publicitaires et documentaires montés avec précision.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Design Graphique</h3>
+          <p>Création de logos, flyers, affiches, identités visuelles et supports de communication impactants.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">👕</div>
+          <h3>Sérigraphie & Impression</h3>
+          <p>Personnalisation de t-shirts, polos, casquettes et goodies pour vos campagnes et événements.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">✏️</div>
+          <h3>Post-Production</h3>
+          <p>Retouche photo professionnelle, étalonnage couleur et finalisation de vos projets audiovisuels.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">👥</div>
+          <h3>Formation</h3>
+          <p>Développez vos compétences pratiques grâce à nos programmes de formation spécialisés.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🏆</div>
+          <h3>Conseil & Expertise</h3>
+          <p>Accompagnement personnalisé et stratégique pour vos projets créatifs et techniques.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Appel à l'action -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Prêt à donner vie à votre projet ?</h2>
+      <p>Contactez-nous dès aujourd'hui pour discuter de vos besoins et obtenir un devis personnalisé et rapide.</p>
+      <a href="https://wa.me/22678600550?text=Bonjour%20DOFINI%20Productions%2C%20j'aimerais%20obtenir%20un%20devis%20personnalisé." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Nous contacter sur WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Pied de page & Contact -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <img src="logo.png" alt="Logo DOFINI Productions" class="footer-logo">
+        <p>Votre partenaire créatif pour tous vos projets audiovisuels, de design graphique et de sérigraphie à Ouagadougou et Ziniaré.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul class="contact-list">
+          <li>
+            <span>✉️</span>
+            <a href="mailto:dofiniproductions@gmail.com">dofiniproductions@gmail.com</a>
+          </li>
+          <li>
+            <span>📞</span>
+            <a href="tel:+22678600550">+226 78 60 05 50</a>
+          </li>
+          <li>
+            <span>📞</span>
+            <a href="tel:+22665380148">+226 65 38 01 48</a>
+          </li>
+          <li>
+            <span>📍</span>
+            <span>Ouagadougou et Ziniaré, Burkina Faso</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Suivez-nous</h3>
+        <div class="social-links">
+          <a href="https://www.facebook.com/dofiniproductions" target="_blank" rel="noopener noreferrer" class="social-btn">
+            📘 Facebook
+          </a>
+          <a href="https://wa.me/22678600550?text=Bonjour%20DOFINI%20Productions%2C%20je%20souhaite%20un%20renseignement." target="_blank" rel="noopener noreferrer" class="social-btn whatsapp-inline">
+            💬 WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> DOFINI Productions. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Bouton WhatsApp Flottant -->
+  <a
+    href="https://wa.me/22678600550?text=Bonjour%20DOFINI%20Productions%2C%20j'ai%20un%20projet%20à%20vous%20soumettre."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contacter DOFINI Productions sur WhatsApp"
+    title="Discuter sur WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+      <path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.29.6 4.525 1.74 6.494L3 29l6.678-1.703a12.94 12.94 0 0 0 6.326 1.648h.005C23.18 28.945 29 23.113 29 15.94 29 8.832 23.176 3 16.004 3zm0 23.75a10.75 10.75 0 0 1-5.48-1.5l-.393-.233-3.963 1.01 1.057-3.864-.255-.406a10.72 10.72 0 0 1-1.644-5.753c0-5.943 4.835-10.778 10.78-10.778 5.943 0 10.778 4.835 10.778 10.778 0 5.944-4.835 10.746-10.88 10.746zm5.913-8.06c-.324-.162-1.918-.946-2.215-1.054-.297-.108-.513-.162-.73.162-.216.324-.837 1.054-1.026 1.27-.19.216-.378.243-.702.081-.324-.162-1.369-.505-2.607-1.609-.963-.86-1.614-1.92-1.803-2.244-.19-.324-.02-.499.142-.66.146-.146.324-.378.486-.567.162-.19.216-.324.324-.54.108-.216.054-.405-.027-.567-.081-.162-.73-1.756-1-2.404-.263-.63-.53-.545-.73-.555-.19-.01-.405-.01-.621-.01-.216 0-.567.081-.864.405-.297.324-1.135 1.108-1.135 2.702 0 1.594 1.162 3.134 1.324 3.35.162.216 2.287 3.492 5.54 4.896.774.334 1.378.534 1.85.683.777.247 1.484.212 2.043.129.623-.093 1.918-.784 2.188-1.54.27-.756.27-1.404.19-1.54-.081-.135-.297-.216-.621-.378z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Mise à jour dynamique de l'année de copyright
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Menu mobile responsive
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', isOpen);
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
