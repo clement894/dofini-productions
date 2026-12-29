@@ -44,10 +44,17 @@ if (form) {
     (offres[ev.value] || []).forEach((t, i) => formule.add(new Option((i + 1) + '. ' + t)));
     formule.add(new Option('À discuter'));
   };
-  ev.addEventListener('change', remplir);
+  // Formation : la date et le lieu sont facultatifs
+  const adapter = () => {
+    const f = ev.value === 'formation';
+    $('#date').required = !f; form.elements.lieu.required = !f;
+    $('#lib-date').textContent = f ? 'Date souhaitée' : 'Date de l’événement *';
+    $('#lib-lieu').textContent = f ? 'Lieu souhaité' : 'Lieu *';
+  };
+  ev.addEventListener('change', () => { remplir(); adapter(); });
   const p = new URLSearchParams(location.search);
   if (offres[p.get('type')]) {
-    ev.value = p.get('type'); remplir();
+    ev.value = p.get('type'); remplir(); adapter();
     const n = Number(p.get('option')); if (n >= 1 && n <= 3) formule.selectedIndex = n - 1;
   }
   const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -58,7 +65,7 @@ if (form) {
     const texte = ['Bonjour DOFINI Productions, je souhaite réserver.',
       'Nom : ' + f.get('nom'), 'Téléphone : ' + f.get('telephone'),
       'Événement : ' + ev.options[ev.selectedIndex].text, 'Formule : ' + f.get('formule'),
-      'Date : ' + f.get('date').split('-').reverse().join('/'), 'Lieu : ' + f.get('lieu'),
+      f.get('date') && 'Date : ' + f.get('date').split('-').reverse().join('/'), f.get('lieu') && 'Lieu : ' + f.get('lieu'),
       f.get('message')].filter(Boolean).join('\n');
     location.href = 'https://wa.me/22678600550?text=' + encodeURIComponent(texte);
   });

@@ -594,3 +594,6 @@
     @keyframes fond-motif { 0%, 100% { background-position: 0 0, 0 50%; } 50% { background-position: 0 0, 100% 50%; } }
     @keyframes frise { to { background-position: 144px 0; } }
     @media (prefers-reduced-motion: reduce) { .hero, .titre, .hero::before, .titre::before, .site-footer::before { animation: none !important; } }
+
+.social-btn.youtube { background-color: #c00; color: #fff; }
+.social-btn.youtube:hover { background-color: #a00; }
