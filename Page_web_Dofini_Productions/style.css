@@ -552,3 +552,8 @@
     .avis-liste[hidden] { display: none; }
     .avis-liste blockquote { background: #fff; padding: 1.25rem; border-radius: var(--radius); border-left: 5px solid var(--brand-accent); }
     @media (max-width: 600px) { .formulaire { grid-template-columns: 1fr; } }
+
+    .texte { max-width: 760px; }
+    .texte h2 { font-size: 1.3rem; margin: 1.75rem 0 .5rem; }
+    .texte ul { padding-left: 1.25rem; }
+    .footer-bottom a { color: inherit; }
