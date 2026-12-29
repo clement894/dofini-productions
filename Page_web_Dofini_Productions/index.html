@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOFINI Productions | Audiovisuel, Design Graphique & Sérigraphie</title>
   <meta name="description" content="DOFINI Productions : votre partenaire créatif à Ouagadougou et Ziniaré pour le reportage photo & vidéo, montage, design graphique, sérigraphie, post-production et formation.">
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/png" href="icone.png">
+  <link rel="apple-touch-icon" href="icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,8 +16,9 @@
       --brand-black: #000000;
       --brand-dark: #0f172a;
       --brand-dark-soft: #1e293b;
-      --brand-accent: #f5b041;
-      --brand-accent-hover: #d68910;
+      --brand-accent: #f29200;
+      --brand-red: #e41f1f;
+      --brand-accent-hover: #ffb020;
       --text-main: #1e293b;
       --text-muted: #64748b;
       --bg-light: #f8fafc;
@@ -134,7 +135,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 75% 25%, rgba(245, 176, 65, 0.16), transparent 45%);
+      background: radial-gradient(circle at 75% 25%, rgba(228, 31, 31, 0.28), transparent 45%);
       pointer-events: none;
     }
 
@@ -149,8 +150,8 @@
       display: inline-block;
       padding: 0.35rem 0.95rem;
       border-radius: 999px;
-      background-color: rgba(245, 176, 65, 0.14);
-      border: 1px solid rgba(245, 176, 65, 0.45);
+      background-color: rgba(242, 146, 0, 0.14);
+      border: 1px solid rgba(242, 146, 0, 0.45);
       color: var(--brand-accent);
       font-size: 0.82rem;
       font-weight: 600;
@@ -467,6 +468,38 @@
         padding: 4.25rem 0 3.75rem;
       }
     }
+
+    /* ===== Animations ===== */
+    html { scroll-padding-top: 76px; }
+    .hero::after { inset: 0 -10%; animation: halo 8s ease-in-out infinite alternate; }
+    .hero-logo { width: min(440px, 92%); height: auto; display: block; margin: 0 auto 1rem; background: #000; border-radius: 18px; animation: flotte 5s ease-in-out infinite; }
+    .hero h1 { animation: monte .8s both; }
+    .hero-mots { font-size: 1.35rem; font-weight: 700; margin: -0.5rem 0 1rem; }
+    .hero-mots span { display: inline-block; color: var(--brand-accent); transition: opacity .35s, transform .35s; }
+    .hero-mots span.sort { opacity: 0; transform: translateY(-14px); }
+    .bande { overflow: hidden; white-space: nowrap; background: var(--brand-red); color: #fff; font-weight: 800; text-transform: uppercase; padding: .8rem 0; }
+    .bande div { display: inline-flex; animation: defile 22s linear infinite; }
+    .bande span { padding-right: 2.5rem; }
+    .section-header h2::after { content: ""; display: block; width: 70px; height: 5px; margin: .6rem auto 0; border-radius: 4px; background: linear-gradient(90deg, var(--brand-red), var(--brand-accent)); }
+    .service-card:hover .service-icon { animation: saut .6s; }
+    .btn-primary:hover { box-shadow: 0 8px 22px rgba(242, 146, 0, .45); }
+    .whatsapp-float { animation: pulse 2s infinite; }
+    .js .reveal { opacity: 0; translate: 0 36px; transition: opacity .7s, translate .7s, transform .25s, box-shadow .25s, border-color .25s; }
+    .js .reveal.vu { opacity: 1; translate: 0 0; }
+    #realisations[hidden] { display: none; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .photos img { width: 100%; height: 240px; object-fit: cover; border-radius: var(--radius); transition: transform .3s; }
+    .photos img:hover { transform: scale(1.04); }
+    @keyframes halo { from { opacity: .5; transform: translateX(-8%); } to { opacity: 1; transform: translateX(8%); } }
+    @keyframes flotte { 50% { transform: translateY(-10px); } }
+    @keyframes monte { from { opacity: 0; transform: translateY(26px); } }
+    @keyframes defile { to { transform: translateX(-50%); } }
+    @keyframes saut { 40% { transform: translateY(-10px) rotate(-8deg) scale(1.15); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); } 100% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
@@ -499,7 +532,9 @@
   <section id="accueil" class="hero">
     <div class="container hero-content">
       <div class="hero-badge">Ouagadougou & Ziniaré • Burkina Faso</div>
+      <img src="logo_dofiniproductions.png" alt="" class="hero-logo">
       <h1>Bienvenue chez <span>DOFINI Productions</span></h1>
+      <div class="hero-mots">Nous créons vos <span id="mot">vidéos</span></div>
       <p>
         Votre partenaire créatif pour tous vos projets audiovisuels, de design graphique et de sérigraphie. Nous transformons vos idées en réalisations exceptionnelles.
       </p>
@@ -512,57 +547,67 @@
     </div>
   </section>
 
+  <div class="bande" aria-hidden="true"><div><span>Créativité ◆ Qualité ◆ Satisfaction ◆ Photo ◆ Vidéo ◆ Design ◆ Sérigraphie ◆ Formation ◆</span><span>Créativité ◆ Qualité ◆ Satisfaction ◆ Photo ◆ Vidéo ◆ Design ◆ Sérigraphie ◆ Formation ◆</span><span>Créativité ◆ Qualité ◆ Satisfaction ◆ Photo ◆ Vidéo ◆ Design ◆ Sérigraphie ◆ Formation ◆</span><span>Créativité ◆ Qualité ◆ Satisfaction ◆ Photo ◆ Vidéo ◆ Design ◆ Sérigraphie ◆ Formation ◆</span></div></div>
+
   <!-- Section Services -->
   <section id="services" class="section section-light">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2>Nos Services</h2>
         <p>Des solutions créatives et techniques complètes pour les entreprises, institutions et particuliers.</p>
       </div>
 
       <div class="services-grid">
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">📷</div>
           <h3>Reportage Photo & Vidéo</h3>
           <p>Capturer vos événements, cérémonies et moments précieux avec un œil professionnel et artistique.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">🎬</div>
           <h3>Montage Vidéo</h3>
           <p>Événements, films d'entreprise, spots publicitaires et documentaires montés avec précision.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">🎨</div>
           <h3>Design Graphique</h3>
           <p>Création de logos, flyers, affiches, identités visuelles et supports de communication impactants.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">👕</div>
           <h3>Sérigraphie & Impression</h3>
           <p>Personnalisation de t-shirts, polos, casquettes et goodies pour vos campagnes et événements.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">✏️</div>
           <h3>Post-Production</h3>
           <p>Retouche photo professionnelle, étalonnage couleur et finalisation de vos projets audiovisuels.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">👥</div>
           <h3>Formation</h3>
           <p>Développez vos compétences pratiques grâce à nos programmes de formation spécialisés.</p>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal">
           <div class="service-icon">🏆</div>
           <h3>Conseil & Expertise</h3>
           <p>Accompagnement personnalisé et stratégique pour vos projets créatifs et techniques.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- Visible seulement si realisations/1.jpg à 6.jpg existent -->
+  <section id="realisations" class="section" hidden>
+    <div class="container">
+      <div class="section-header"><h2>Nos Réalisations</h2></div>
+      <div class="photos"></div>
     </div>
   </section>
 
@@ -581,7 +626,7 @@
   <footer id="contact" class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
-        <img src="logo.png" alt="Logo DOFINI Productions" class="footer-logo">
+        <img src="logo_dofiniproductions.png" alt="Logo DOFINI Productions" class="footer-logo">
         <p>Votre partenaire créatif pour tous vos projets audiovisuels, de design graphique et de sérigraphie à Ouagadougou et Ziniaré.</p>
       </div>
 
@@ -662,6 +707,35 @@
           menuToggle.setAttribute('aria-expanded', 'false');
         });
       });
+    }
+
+    // Mot qui change dans l'accueil
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mot = document.getElementById('mot');
+    const mots = ['vidéos', 'photos', 'logos', 'affiches', 't-shirts'];
+    let i = 0;
+    if (!calme) setInterval(() => {
+      mot.classList.add('sort');
+      setTimeout(() => { mot.textContent = mots[++i % mots.length]; mot.classList.remove('sort'); }, 350);
+    }, 2400);
+
+    // Apparition au défilement
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js');
+      const obs = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); }
+      }), { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    // Galerie
+    const galerie = document.querySelector('.photos');
+    for (let n = 1; n <= 6; n++) {
+      const img = new Image();
+      img.alt = 'Réalisation DOFINI Productions ' + n;
+      img.style.order = n;
+      img.onload = () => { galerie.appendChild(img); document.getElementById('realisations').hidden = false; };
+      img.src = 'realisations/' + n + '.jpg';
     }
   </script>
 </body>
